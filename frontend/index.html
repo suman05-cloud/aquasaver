@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AquaSaver Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>AquaSaver – Water Usage Dashboard</h1>
+    <div class="card">
+        <p><strong>Today's Usage:</strong> <span id="today"></span> L</p>
+        <p><strong>Yesterday's Usage:</strong> <span id="yesterday"></span> L</p>
+        <p><strong>Alert:</strong> <span id="alert"></span></p>
+    </div>
+    <script>
+        fetch("http://127.0.0.1:8000/usage")
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("today").innerText = data.usage_today;
+                document.getElementById("yesterday").innerText = data.usage_yesterday;
+                document.getElementById("alert").innerText = data.alerts;
+            });
+    </script>
+</body>
+</html>
